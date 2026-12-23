@@ -177,7 +177,7 @@ def ask_gemini(prompt, key):
                     continue
                 print("このモデルはあきらめて次を試します → " + last[:120])
                 break
-    except (TimeoutError, urllib.error.URLError, ConnectionError) as e:
+            except (TimeoutError, urllib.error.URLError, ConnectionError) as e:
                 last = f"{model}: {type(e).__name__}"
                 if attempt < 2:
                     print(f"通信エラー（{type(e).__name__}）のため {15 * (attempt + 1)}秒待ってやり直します（{model}、{attempt + 1}/3回目）")
